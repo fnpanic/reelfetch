@@ -3,6 +3,14 @@
 All notable changes to ReelFetch. Versions follow [semantic versioning](https://semver.org/); dates are release
 dates. Releases are published to the update server with `npm run release:deploy` (see README → Publishing a release).
 
+## 1.5.3 - 2026-11-22
+
+### Fixed
+- **YouTube videos that only show a "Turbo capture" row ignored the preferred quality.** With yt-dlp they were
+  fetched at the highest resolution (a 10-minute 4K video: 1.9 GB of VP9, eight minutes, a file many players
+  refuse); they now stop at the preferred quality (1080p H.264 by default).
+- Turbo capture of YouTube also records at the preferred quality instead of always the highest.
+
 ## 1.5.2 - 2026-11-17
 
 ### Fixed

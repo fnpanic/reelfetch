@@ -22,7 +22,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const ctx = await chromium.launchPersistentContext(await mkdtemp(join(tmpdir(), 'rf-live-')), {
   executablePath: chromePath,
-  headless: true,
+  headless: !process.env.RF_HEADED,
   acceptDownloads: true,
   locale: 'en-US',
   args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`],
@@ -34,10 +34,10 @@ try {
   const ui = await ctx.newPage();
   await ui.goto(`chrome-extension://${extId}/ui/popup.html`);
   const api = (fn, arg) => ui.evaluate(fn, arg);
-  await api(async () => {
-    await chrome.storage.local.set({ settings: { tosAccepted: true, preferredQuality: 'highest' } });
+  await api(async (preferredQuality) => {
+    await chrome.storage.local.set({ settings: { tosAccepted: true, preferredQuality } });
     await chrome.runtime.sendMessage({ type: 'settings-changed' });
-  });
+  }, process.env.RF_QUALITY ?? 'highest');
 
   const page = await ctx.newPage();
   await page.goto(url, { waitUntil: 'domcontentloaded' });

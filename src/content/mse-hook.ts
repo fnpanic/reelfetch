@@ -101,9 +101,10 @@
 
   /**
    * Turbo capture: play the main video from the start at high speed (muted by the extension at tab
-   * level), at the best quality the player offers, and report when it ended so the capture can be saved.
+   * level), at the preferred quality, and report when it ended so the capture can be saved.
    */
-  w.__reelfetchTurbo = (speed: number) => {
+  const YT_HEIGHT: Record<string, number> = { hd2160: 2160, hd1440: 1440, hd1080: 1080, hd720: 720, large: 480, medium: 360, small: 240, tiny: 144 };
+  w.__reelfetchTurbo = (speed: number, maxHeight = 0) => {
     let video: HTMLVideoElement | undefined;
     let started = false;
     let stop = false;
@@ -135,7 +136,8 @@
       let msId = msByUrl.get(video.src) ?? msByUrl.get(video.currentSrc) ?? '';
       if (msId) seen.add(msId);
       const player = document.querySelector<Player>('#movie_player');
-      const best = player?.getAvailableQualityLevels?.()?.[0];
+      const levels = player?.getAvailableQualityLevels?.() ?? [];
+      const best = levels.find((q) => q !== 'auto' && (!maxHeight || YT_HEIGHT[q] <= maxHeight)) ?? levels[0];
       if (best && best !== 'auto' && player?.getPlaybackQuality?.() !== best) player?.setPlaybackQualityRange?.(best, best);
       document.querySelector<HTMLElement>('.ytp-ad-skip-button, .ytp-skip-ad-button, .ytp-ad-skip-button-modern')?.click();
       if (document.querySelector('.ad-showing') && isFinite(video.duration)) {

@@ -14,6 +14,8 @@ const ports = new Map<string, chrome.runtime.Port>();
 export function startYtdlp(
   j: Job,
   variant: Variant | undefined,
+  /** Height limit for items without variants (YouTube rows that only offer capture): the preferred quality. */
+  maxHeight: number | undefined,
   on: { progress(p: Progress): void; done(file: string, size: number): void; error(e: string): void },
 ) {
   const port = chrome.runtime.connectNative(UPDATER_HOST);
@@ -38,7 +40,7 @@ export function startYtdlp(
   port.postMessage({
     op: 'ytdlp',
     ...ytDlpTarget(j.media, j.media.kind === 'direct' ? variant?.ref : undefined),
-    height: variant?.height,
+    height: variant?.height ?? maxHeight,
     audioOnly: !!j.options.audioOnly,
     name: j.basename,
   });

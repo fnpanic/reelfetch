@@ -31,7 +31,9 @@ list, and how to diagnose the problems that are most often reported.
      often with `HTTP 403`, so YouTube jobs go to [yt-dlp](https://github.com/yt-dlp/yt-dlp) through the Windows
      native host instead. On the first such download the host fetches `yt-dlp.exe`, Deno (YouTube's JS challenges)
      and, unless `ffmpeg` is on the PATH, ffmpeg (about 200 MB) into `%LOCALAPPDATA%\ReelFetch\tools`, each checked
-     against its release's SHA-256; yt-dlp updates itself daily. The file is written straight to the Windows
+     against its release's SHA-256; yt-dlp updates itself daily. The download takes the quality picked in the row;
+     a row without a quality list (YouTube often only offers a **Turbo capture** row) stops at the preferred quality
+     from Settings (since 1.5.3; before, it fetched the highest resolution, e.g. 4K VP9). The file is written straight to the Windows
      Downloads folder (plus the filename template's sub-folder), so it does not appear in the browser's download
      list. Any other item can be sent to yt-dlp with ⋮ → **Download with yt-dlp**. Canceling kills yt-dlp and
      deletes its partial files.
@@ -57,6 +59,8 @@ list, and how to diagnose the problems that are most often reported.
 | ReelFetch can't save it at all | Unsupported site or stream. | ⋮ → **Download with yt-dlp** (Windows setup 1.4.0+), or **Copy yt-dlp command** and run it in a terminal ([yt-dlp](https://github.com/yt-dlp/yt-dlp)). |
 | Update fails with "not signed by the ReelFetch publisher" | The update server offered a release without a valid signature. | Do not install it from elsewhere; report it. A release made with a new signing key needs the new setup. |
 | Capture or Turbo stopped working after editing **capture sites** | Before 1.5.0 one entry that was no host name (e.g. a full `https://…` address) disabled capture for every site. | Update to 1.5.0 or later: entries are reduced to host names, invalid ones are dropped. |
+| YouTube download is **huge and slow** (4K VP9, often unplayable `.mp4`) although 1080p is preferred | Before 1.5.3 a row without a quality list ignored the preferred quality. | Update to 1.5.3 or later. |
+| YouTube **Turbo capture** stops after about a minute ("partial") | YouTube stopped feeding the player. Seen in automated test browsers; not confirmed in a normal browser. | Use the row's normal download (yt-dlp, Windows setup 1.4.0+) instead. |
 | "DRM-protected" | Widevine/PlayReady/FairPlay or HLS `SAMPLE-AES`. | Not supported by design. |
 
 ## Updates and running downloads

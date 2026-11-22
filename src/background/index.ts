@@ -373,7 +373,7 @@ async function startJob(j: Job) {
 }
 
 function startYtdlpJob(j: Job) {
-  startYtdlp(j, variantOf(j), {
+  startYtdlp(j, variantOf(j), Number(settings.preferredQuality) || undefined, {
     progress(p) {
       if (j.status !== 'running') return;
       j.progress = p;
@@ -428,8 +428,9 @@ async function startTurbo(j: Job) {
   await chrome.scripting.executeScript({
     target: { tabId, allFrames: true },
     world: MAIN,
-    func: (speed: number) => (window as unknown as { __reelfetchTurbo?: (s: number) => void }).__reelfetchTurbo?.(speed),
-    args: [settings.turboSpeed],
+    func: (speed: number, maxHeight: number) =>
+      (window as unknown as { __reelfetchTurbo?: (s: number, h: number) => void }).__reelfetchTurbo?.(speed, maxHeight),
+    args: [settings.turboSpeed, Number(settings.preferredQuality) || 0],
   });
 }
 
