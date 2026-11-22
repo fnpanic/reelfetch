@@ -31,6 +31,8 @@ export interface SiteMedia {
   configUrl?: string;
   /** No direct stream URLs available: offer turbo capture. */
   captureOnly?: boolean;
+  /** Video heights the site offers although it gave no stream URLs (YouTube): the qualities yt-dlp can fetch. */
+  heights?: number[];
   drm?: boolean;
 }
 
@@ -119,9 +121,12 @@ export function youtube(pr: Json | null | undefined): SiteMedia[] {
   }
   if (!variants.length && bestAudio)
     variants.push({ label: 'audio', url: bestAudio.url, mime: bestAudio.mimeType?.split(';')[0], bandwidth: num(bestAudio.bitrate) });
-  if (variants.length) return [{ ...base, variants: dedupeHeights(variants) }];
+  // Often only the muxed 360p format still has a URL: report every height the video has as well.
+  const heights = [...new Set((sd.adaptiveFormats ?? []).map((f: Json) => num(f.height)).filter((h: unknown): h is number => !!h))] as number[];
+  heights.sort((x, y) => y - x);
+  if (variants.length) return [{ ...base, variants: dedupeHeights(variants), heights }];
   // Ciphered/SABR-only formats: the player itself can still play it, so capture what it plays.
-  return [{ ...base, captureOnly: true }];
+  return [{ ...base, captureOnly: true, heights }];
 }
 
 // ------------------------------------------------------------------ Bilibili

@@ -6,7 +6,7 @@ import { classify, mediaKey } from '../shared/detect';
 import { t } from '../shared/i18n';
 import type { ContentMessage, EngineEvent, PostName, UiRequest } from '../shared/messages';
 import { buildBasename, cleanTitle } from '../shared/naming';
-import { groupByTitle, mediaTitle, visibleMedia } from '../shared/quality';
+import { groupByTitle, mediaTitle, pickVariant, visibleMedia } from '../shared/quality';
 import { loadSettings, type Settings } from '../shared/settings';
 import type { HistoryEntry, Job, MediaItem, RequestHeaders, Variant } from '../shared/types';
 import { formatDuration, hostMatches, hostOf, siteHost, uid } from '../shared/util';
@@ -34,7 +34,7 @@ function applyPostName(item: MediaItem) {
 let jobs: Job[] = [];
 let settings: Settings;
 const isFirefox = !chrome.offscreen;
-const variantOf = (j: Job) => j.media.variants?.find((v) => v.id === j.options.variantId) ?? j.media.variants?.[0];
+const variantOf = (j: Job) => j.media.variants?.find((v) => v.id === j.options.variantId) ?? pickVariant(j.media.variants ?? [], settings.preferredQuality); // no pick (shortcut, context menu): preferred quality
 /** Jobs handled by the stream engine: everything except MSE captures. Plain files go through it too and reach
  * the browser as blob: URLs, so a download-manager extension (AB Download Manager, IDM, ...) can't take them over. */
 const isEngineJob = (j: Job) => j.media.kind !== 'mse' && !j.options.ytdlp;
@@ -358,6 +358,7 @@ setInterval(() => {
 async function startJob(j: Job) {
   // YouTube's CDN rejects our own requests (HTTP 403); yt-dlp keeps up with it. Decided here so Retry of an
   // older job switches too. Turbo stays explicit.
+  if (variantOf(j)?.id.startsWith('ytdlp:')) j.options.ytdlp = true; // a quality only yt-dlp can fetch
   if (j.media.site === 'youtube' && !j.options.turbo && !j.options.ytdlp && (await hasYtdlp())) j.options.ytdlp = true;
   if (j.options.ytdlp) return startYtdlpJob(j);
   if (isTurbo(j)) return startTurbo(j);
@@ -741,6 +742,15 @@ async function addSiteMedia(tabId: number, frameId: number, items: unknown[], tr
       const json = res?.ok ? await res.json().catch(() => null) : null;
       const found = vimeo(json);
       if (found.length) await addSiteMedia(tabId, frameId, found, true);
+      continue;
+    }
+    // YouTube gives the page few or no stream URLs, but yt-dlp fetches by page URL and height: one row with every
+    // quality the video has, instead of a capture row plus whatever the player API still hands out (often 360p).
+    const heights = it.site === 'youtube' && Array.isArray(it.heights) ? it.heights.filter((h) => Number.isInteger(h) && h >= 100 && h <= 4320).slice(0, 12) : [];
+    if (heights.length && tab.url && (await updateState()).ytdlp) {
+      // audioRef: these are no playable files (no hover preview, no "Play").
+      const variants: Variant[] = heights.map((h) => ({ id: `ytdlp:${h}`, ref: tab.url!, audioRef: tab.url, label: `${h}p`, height: h }));
+      await addMedia(tabId, frameId, tab.url, 'direct', { ...meta, variants, analyzed: true });
       continue;
     }
     if (http(it.hls)) await addMedia(tabId, frameId, it.hls, 'hls', meta, trusted);

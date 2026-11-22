@@ -31,7 +31,8 @@ list, and how to diagnose the problems that are most often reported.
      often with `HTTP 403`, so YouTube jobs go to [yt-dlp](https://github.com/yt-dlp/yt-dlp) through the Windows
      native host instead. On the first such download the host fetches `yt-dlp.exe`, Deno (YouTube's JS challenges)
      and, unless `ffmpeg` is on the PATH, ffmpeg (about 200 MB) into `%LOCALAPPDATA%\ReelFetch\tools`, each checked
-     against its release's SHA-256; yt-dlp updates itself daily. The download takes the quality picked in the row;
+     against its release's SHA-256; yt-dlp updates itself daily. A YouTube video is one row whose quality list is every resolution the video has (since 1.5.5; yt-dlp fetches by
+     page address and height, so the list does not depend on the few links YouTube gives the page). The download takes the quality picked in the row;
      a row without a quality list (YouTube often only offers a **Turbo capture** row) stops at the preferred quality
      from Settings (since 1.5.3; before, it fetched the highest resolution, e.g. 4K VP9). The file is written straight to the Windows
      Downloads folder (plus the filename template's sub-folder), numbered `Name (2)` when the name is taken (setup 1.5.4+), so it does not appear in the browser's download
@@ -62,6 +63,7 @@ list, and how to diagnose the problems that are most often reported.
 | YouTube download is **huge and slow** (4K VP9, often unplayable `.mp4`) although 1080p is preferred | Before 1.5.3 a row without a quality list ignored the preferred quality. | Update to 1.5.3 or later. |
 | YouTube **Turbo capture** stops after about a minute ("partial") | YouTube stopped feeding the player. Seen in automated test browsers; not confirmed in a normal browser. | Use the row's normal download (yt-dlp, Windows setup 1.4.0+) instead. |
 | YouTube job **disappears after a few seconds and no file arrives** | Before setup 1.5.4: a file with the same name was already in the Downloads folder, so yt-dlp skipped the download and reported success. | Run the Windows setup 1.5.4 or later; the new file is saved as `Name (2).mp4`. |
+| YouTube row offers **only 360p** and no quality list | Before 1.5.5 the row showed the single link YouTube gave the page. | Update to 1.5.5 or later (needs the Windows setup 1.4.0+ for yt-dlp). Without the Windows setup only that link or Turbo capture is available. |
 | "DRM-protected" | Widevine/PlayReady/FairPlay or HLS `SAMPLE-AES`. | Not supported by design. |
 
 ## Updates and running downloads

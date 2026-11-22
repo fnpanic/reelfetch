@@ -36,6 +36,7 @@ describe('youtube', () => {
       },
     });
     expect(m).toMatchObject({ site: 'youtube', key: 'yt:abc123', title: 'Never Gonna', duration: 213, thumbnail: 'https://i.ytimg.com/l.jpg' });
+    expect(m.heights).toEqual([1080, 720]);
     expect(m.variants!.map((v) => [v.label, v.url, v.audioUrl])).toEqual([
       ['1080p', 'https://gv/137', 'https://gv/140-orig'],
       ['720p', 'https://gv/136', 'https://gv/140-orig'],
@@ -47,9 +48,10 @@ describe('youtube', () => {
   it('falls back to turbo capture for ciphered / SABR-only formats', () => {
     const [m] = youtube({
       ...ytBase,
-      streamingData: { serverAbrStreamingUrl: 'https://gv/sabr', adaptiveFormats: [{ itag: 137, signatureCipher: 's=x&url=y', mimeType: 'video/mp4' }] },
+      streamingData: { serverAbrStreamingUrl: 'https://gv/sabr', adaptiveFormats: [{ itag: 137, signatureCipher: 's=x&url=y', mimeType: 'video/mp4', height: 720 }, { itag: 299, height: 1080 }, { itag: 136, height: 720 }, { itag: 140 }] },
     });
     expect(m.captureOnly).toBe(true);
+    expect(m.heights).toEqual([1080, 720]); // what yt-dlp can be asked for
     expect(m.variants).toBeUndefined();
   });
 

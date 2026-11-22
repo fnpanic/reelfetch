@@ -3,6 +3,16 @@
 All notable changes to ReelFetch. Versions follow [semantic versioning](https://semver.org/); dates are release
 dates. Releases are published to the update server with `npm run release:deploy` (see README → Publishing a release).
 
+## 1.5.5 - 2026-11-22
+
+### Fixed
+- **YouTube offered no quality choice and often only 360p.** YouTube hands the page at most one muxed 360p link
+  (or none); the row showed just that, and the download was 360p. With the Windows setup's yt-dlp, a YouTube video
+  is now one row listing every resolution it has (2160p ... 144p), preselected by the preferred quality. Turbo
+  capture stays in the row's ⋮ menu.
+- A download started without picking a quality (keyboard shortcut, context menu) took the highest resolution
+  instead of the preferred one.
+
 ## 1.5.4 - 2026-11-22
 
 **Run the new Windows setup once**: the fix lives in the updater, which only a setup replaces.
