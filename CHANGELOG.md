@@ -3,6 +3,15 @@
 All notable changes to ReelFetch. Versions follow [semantic versioning](https://semver.org/); dates are release
 dates. Releases are published to the update server with `npm run release:deploy` (see README → Publishing a release).
 
+## 1.5.4 - 2026-11-22
+
+**Run the new Windows setup once**: the fix lives in the updater, which only a setup replaces.
+
+### Fixed
+- **A yt-dlp download (YouTube) whose file name already existed in the Downloads folder downloaded nothing** and
+  was still reported as done within seconds; with "show completed" off the job simply vanished from the list. The
+  new file is now numbered like a browser download (`Name (2).mp4`).
+
 ## 1.5.3 - 2026-11-22
 
 ### Fixed

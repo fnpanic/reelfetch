@@ -34,7 +34,7 @@ list, and how to diagnose the problems that are most often reported.
      against its release's SHA-256; yt-dlp updates itself daily. The download takes the quality picked in the row;
      a row without a quality list (YouTube often only offers a **Turbo capture** row) stops at the preferred quality
      from Settings (since 1.5.3; before, it fetched the highest resolution, e.g. 4K VP9). The file is written straight to the Windows
-     Downloads folder (plus the filename template's sub-folder), so it does not appear in the browser's download
+     Downloads folder (plus the filename template's sub-folder), numbered `Name (2)` when the name is taken (setup 1.5.4+), so it does not appear in the browser's download
      list. Any other item can be sent to yt-dlp with ⋮ → **Download with yt-dlp**. Canceling kills yt-dlp and
      deletes its partial files.
    - **HLS/DASH**: segments are downloaded (AES-128 decrypted where needed) and remuxed with mediabunny into MP4
@@ -61,6 +61,7 @@ list, and how to diagnose the problems that are most often reported.
 | Capture or Turbo stopped working after editing **capture sites** | Before 1.5.0 one entry that was no host name (e.g. a full `https://…` address) disabled capture for every site. | Update to 1.5.0 or later: entries are reduced to host names, invalid ones are dropped. |
 | YouTube download is **huge and slow** (4K VP9, often unplayable `.mp4`) although 1080p is preferred | Before 1.5.3 a row without a quality list ignored the preferred quality. | Update to 1.5.3 or later. |
 | YouTube **Turbo capture** stops after about a minute ("partial") | YouTube stopped feeding the player. Seen in automated test browsers; not confirmed in a normal browser. | Use the row's normal download (yt-dlp, Windows setup 1.4.0+) instead. |
+| YouTube job **disappears after a few seconds and no file arrives** | Before setup 1.5.4: a file with the same name was already in the Downloads folder, so yt-dlp skipped the download and reported success. | Run the Windows setup 1.5.4 or later; the new file is saved as `Name (2).mp4`. |
 | "DRM-protected" | Widevine/PlayReady/FairPlay or HLS `SAMPLE-AES`. | Not supported by design. |
 
 ## Updates and running downloads

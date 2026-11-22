@@ -146,7 +146,13 @@ function Invoke-Ytdlp($msg) {
   $name = [string]$msg.name
   if (-not $name -or $name -match '(^|[\\/])\.\.([\\/]|$)' -or $name -match '^[\\/]|:') { throw 'Invalid file name' }
   $ffdir = Install-Tools
-  $out = Join-Path (Get-DownloadsDir) (($name -replace '/', '\' -replace '%', '%%') + '.%(ext)s')
+  # yt-dlp skips a file that already exists and still reports success: number the name like the browser does.
+  $target = Join-Path (Get-DownloadsDir) ($name -replace '/', '\')
+  $dir = Split-Path $target
+  $base = Split-Path -Leaf $target
+  $leaf = $base
+  for ($n = 2; (Test-Path -LiteralPath $dir) -and (Get-ChildItem -LiteralPath $dir -Filter "$leaf.*" | Where-Object { $_.Name -notmatch '\.(part|ytdl)$|\.part-Frag\d+' }); $n++) { $leaf = "$base ($n)" }
+  $out = Join-Path $dir (($leaf -replace '%', '%%') + '.%(ext)s')
   $a = @('--newline', '--progress', '--no-simulate', '--no-playlist', '--quiet', '--no-warnings', '--windows-filenames',
     '--ffmpeg-location', $ffdir, '-o', $out,
     '--progress-template', 'download:RF %(progress.downloaded_bytes)s %(progress.total_bytes)s %(progress.total_bytes_estimate)s',
