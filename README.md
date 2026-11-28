@@ -23,6 +23,8 @@ Built with React, TypeScript, Vite and [mediabunny](https://mediabunny.dev) (a p
    from outside their store silently, so this one confirmation is required once.
 3. Done. ReelFetch checks for updates every 6 hours (Settings → **Updates** → *Check for updates* does it now) and
    installs them itself when no download is running - or shows an **Update now** banner if automatic updates are off.
+   Untick *Check for updates automatically* there to stop the periodic check (privacy); updates are then only looked
+   for when you click *Check for updates*.
    Uninstall via *Settings → Apps*; then remove the extension from the browser's extensions page.
 
 ### From a release zip
@@ -262,7 +264,8 @@ Test fixtures in `test/fixtures` were generated with ffmpeg (see `test/fixtures/
 ## Privacy
 
 ReelFetch collects no personal data and has no telemetry. It connects only to the sites you download from, its update
-server (every 6 hours) and, with the Windows setup's yt-dlp, GitHub and YouTube. Details and the third-party privacy
+server (every 6 hours; turn this off in Settings → Updates → *Check for updates automatically*) and, with the Windows
+setup's yt-dlp, GitHub and YouTube. Details and the third-party privacy
 policies: [PRIVACY.md](PRIVACY.md) (also shown by the Windows setup before it installs). This program will not
 transfer any other information to other networked systems unless specifically requested by the user or the person
 installing or operating it.

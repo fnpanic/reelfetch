@@ -40,6 +40,8 @@ export interface Settings {
   captureSites: string[];
   tosAccepted: boolean;
   historyPromptAnswered: boolean;
+  /** Ask the update server for a new version every 6 hours (off: only when the user clicks "Check for updates"). */
+  checkUpdates: boolean;
   /** Install self-hosted updates automatically when no download is running (Windows setup only). */
   autoUpdate: boolean;
 }
@@ -76,6 +78,7 @@ export const DEFAULT_SETTINGS: Settings = {
   captureSites: [],
   tosAccepted: false,
   historyPromptAnswered: false,
+  checkUpdates: true,
   autoUpdate: true,
 };
 

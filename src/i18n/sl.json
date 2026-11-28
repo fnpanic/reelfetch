@@ -164,6 +164,7 @@
   "update_check": "Preveri posodobitve",
   "update_checking": "Preverjanje…",
   "update_uptodate": "ReelFetch je posodobljen",
+  "update_check_auto": "Samodejno preverjaj posodobitve",
   "update_auto": "Samodejno nameščaj posodobitve",
   "update_busy": "Najprej dokončajte ali prekličite prenose v teku.",
   "updates_title": "Posodobitve",

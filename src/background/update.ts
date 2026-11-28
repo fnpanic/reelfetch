@@ -72,8 +72,8 @@ export async function applyUpdate(): Promise<UpdateState> {
   return failed;
 }
 
-/** Periodic check; `auto` applies the update when nothing is downloading. */
-export function scheduleUpdates(auto: () => boolean, onChange: () => void) {
+/** Periodic check while `enabled` (Settings, privacy); `auto` applies the update when nothing is downloading. */
+export function scheduleUpdates(enabled: () => Promise<boolean>, auto: () => boolean, onChange: () => void) {
   if (!UPDATE_BASE) return;
   // create() replaces an alarm of the same name: arming it on every worker start would run the check a minute
   // after each start (and the alarm itself starts the worker) instead of every 6 hours.
@@ -81,7 +81,7 @@ export function scheduleUpdates(auto: () => boolean, onChange: () => void) {
     if (!a) void chrome.alarms.create('update-check', { delayInMinutes: 1, periodInMinutes: CHECK_EVERY_MIN });
   });
   chrome.alarms.onAlarm.addListener(async (a) => {
-    if (a.name !== 'update-check') return;
+    if (a.name !== 'update-check' || !(await enabled())) return;
     const s = await checkForUpdate();
     onChange();
     // The host updates its own folder. A browser that loads another copy (same fixed ID) would reload into the

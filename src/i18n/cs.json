@@ -164,6 +164,7 @@
   "update_check": "Zkontrolovat aktualizace",
   "update_checking": "Kontroluje se…",
   "update_uptodate": "ReelFetch je aktuální",
+  "update_check_auto": "Automaticky kontrolovat aktualizace",
   "update_auto": "Instalovat aktualizace automaticky",
   "update_busy": "Nejprve dokončete nebo zrušte probíhající stahování.",
   "updates_title": "Aktualizace",

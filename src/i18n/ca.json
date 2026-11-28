@@ -164,6 +164,7 @@
   "update_check": "Cerca actualitzacions",
   "update_checking": "S’està comprovant…",
   "update_uptodate": "ReelFetch està actualitzat",
+  "update_check_auto": "Comprova automàticament si hi ha actualitzacions",
   "update_auto": "Instal·la les actualitzacions automàticament",
   "update_busy": "Primer acabeu o cancel·leu les baixades en curs.",
   "updates_title": "Actualitzacions",

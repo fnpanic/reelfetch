@@ -164,6 +164,7 @@
   "update_check": "التحقق من وجود تحديثات",
   "update_checking": "جارٍ التحقق…",
   "update_uptodate": "ReelFetch محدَّث",
+  "update_check_auto": "التحقق من التحديثات تلقائيًا",
   "update_auto": "تثبيت التحديثات تلقائيًا",
   "update_busy": "أنهِ التنزيلات الجارية أو ألغِها أولًا.",
   "updates_title": "التحديثات",

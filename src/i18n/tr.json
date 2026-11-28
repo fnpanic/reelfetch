@@ -164,6 +164,7 @@
   "update_check": "Güncellemeleri denetle",
   "update_checking": "Denetleniyor…",
   "update_uptodate": "ReelFetch güncel",
+  "update_check_auto": "Güncellemeleri otomatik denetle",
   "update_auto": "Güncellemeleri otomatik yükle",
   "update_busy": "Önce devam eden indirmeleri bitirin veya iptal edin.",
   "updates_title": "Güncellemeler",

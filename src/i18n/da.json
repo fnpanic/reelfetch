@@ -164,6 +164,7 @@
   "update_check": "Søg efter opdateringer",
   "update_checking": "Kontrollerer…",
   "update_uptodate": "ReelFetch er opdateret",
+  "update_check_auto": "Søg automatisk efter opdateringer",
   "update_auto": "Installer opdateringer automatisk",
   "update_busy": "Afslut eller annuller de igangværende downloads først.",
   "updates_title": "Opdateringer",

@@ -164,6 +164,7 @@
   "update_check": "检查更新",
   "update_checking": "正在检查…",
   "update_uptodate": "ReelFetch 已是最新版本",
+  "update_check_auto": "自动检查更新",
   "update_auto": "自动安装更新",
   "update_busy": "请先完成或取消正在进行的下载。",
   "updates_title": "更新",

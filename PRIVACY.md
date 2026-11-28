@@ -11,7 +11,9 @@ systems in these cases:
    (latest.json) from its update server, https://reelfetch-updates.thomas-schend.workers.dev (hosted on
    Cloudflare, https://www.cloudflare.com/privacypolicy/). The request carries no user data; like every web
    request it reveals your IP address and browser version to the server. With the Windows setup, updates are
-   installed from that server; turn this off in Settings > Updates > "Install updates automatically".
+   installed from that server.
+   To turn the update check off: ReelFetch > Settings > Updates > untick "Check for updates automatically".
+   ReelFetch then contacts the update server only when you click "Check for updates" or "Update now".
 
 3. yt-dlp (Windows setup only). On the first YouTube download (or "Download with yt-dlp"), the setup's helper
    downloads yt-dlp, Deno and ffmpeg from their GitHub releases (https://github.com/yt-dlp/yt-dlp,

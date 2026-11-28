@@ -164,6 +164,7 @@
   "update_check": "Periksa pembaruan",
   "update_checking": "Memeriksa…",
   "update_uptodate": "ReelFetch sudah terbaru",
+  "update_check_auto": "Periksa pembaruan secara otomatis",
   "update_auto": "Pasang pembaruan secara otomatis",
   "update_busy": "Selesaikan atau batalkan unduhan yang sedang berjalan terlebih dahulu.",
   "updates_title": "Pembaruan",

@@ -164,6 +164,7 @@
   "update_check": "Caută actualizări",
   "update_checking": "Se verifică…",
   "update_uptodate": "ReelFetch este actualizat",
+  "update_check_auto": "Caută automat actualizări",
   "update_auto": "Instalează automat actualizările",
   "update_busy": "Mai întâi finalizați sau anulați descărcările în curs.",
   "updates_title": "Actualizări",

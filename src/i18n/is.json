@@ -164,6 +164,7 @@
   "update_check": "Leita að uppfærslum",
   "update_checking": "Athuga…",
   "update_uptodate": "ReelFetch er uppfært",
+  "update_check_auto": "Leita sjálfkrafa að uppfærslum",
   "update_auto": "Setja upp uppfærslur sjálfkrafa",
   "update_busy": "Ljúktu við eða hættu við niðurhöl í gangi fyrst.",
   "updates_title": "Uppfærslur",

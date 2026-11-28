@@ -164,6 +164,7 @@
   "update_check": "Frissítések keresése",
   "update_checking": "Ellenőrzés…",
   "update_uptodate": "A ReelFetch naprakész",
+  "update_check_auto": "Frissítések automatikus keresése",
   "update_auto": "Frissítések automatikus telepítése",
   "update_busy": "Előbb fejezze be vagy szakítsa meg a folyamatban lévő letöltéseket.",
   "updates_title": "Frissítések",

@@ -191,7 +191,8 @@ function Updates({ s, update, state }: { s: Settings; update: Props['update']; s
           </button>
         )}
       </div>
-      {u.native ? <Check label={t('update_auto')} k="autoUpdate" s={s} update={update} /> : <p className="hint">{t('update_manual_hint')}</p>}
+      <Check label={t('update_check_auto')} k="checkUpdates" s={s} update={update} />
+      {!s.checkUpdates ? null : u.native ? <Check label={t('update_auto')} k="autoUpdate" s={s} update={update} /> : <p className="hint">{t('update_manual_hint')}</p>}
     </Section>
   );
 }

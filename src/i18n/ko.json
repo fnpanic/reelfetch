@@ -164,6 +164,7 @@
   "update_check": "업데이트 확인",
   "update_checking": "확인 중…",
   "update_uptodate": "ReelFetch가 최신 버전입니다",
+  "update_check_auto": "업데이트 자동 확인",
   "update_auto": "업데이트 자동 설치",
   "update_busy": "먼저 진행 중인 다운로드를 완료하거나 취소하세요.",
   "updates_title": "업데이트",

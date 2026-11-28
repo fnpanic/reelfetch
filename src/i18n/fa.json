@@ -164,6 +164,7 @@
   "update_check": "بررسی به‌روزرسانی‌ها",
   "update_checking": "در حال بررسی…",
   "update_uptodate": "ReelFetch به‌روز است",
+  "update_check_auto": "بررسی خودکار به‌روزرسانی‌ها",
   "update_auto": "نصب خودکار به‌روزرسانی‌ها",
   "update_busy": "ابتدا بارگیری‌های در حال اجرا را تمام یا لغو کنید.",
   "updates_title": "به‌روزرسانی‌ها",

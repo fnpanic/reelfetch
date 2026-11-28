@@ -3,6 +3,13 @@
 All notable changes to ReelFetch. Versions follow [semantic versioning](https://semver.org/); dates are release
 dates. Releases are published to the update server with `npm run release:deploy` (see README → Publishing a release).
 
+## 1.5.7 - 2026-11-28
+
+### Added
+- **Settings → Updates → "Check for updates automatically"** (on by default). Unticked, ReelFetch no longer asks the
+  update server every 6 hours; it only checks when you click *Check for updates*. Documented in
+  [PRIVACY.md](PRIVACY.md), which the Windows setup shows before installing.
+
 ## 1.5.6 - 2026-11-28
 
 ### Added

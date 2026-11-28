@@ -164,6 +164,7 @@
   "update_check": "Verificar atualizações",
   "update_checking": "Verificando…",
   "update_uptodate": "O ReelFetch está atualizado",
+  "update_check_auto": "Verificar atualizações automaticamente",
   "update_auto": "Instalar atualizações automaticamente",
   "update_busy": "Primeiro conclua ou cancele os downloads em andamento.",
   "updates_title": "Atualizações",

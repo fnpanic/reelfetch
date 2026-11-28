@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { isNewer, parseRelease } from '../src/shared/update';
 import { mimeForExt } from '../src/shared/detect';
 
@@ -32,5 +32,29 @@ describe('download MIME types', () => {
     for (const [ext, mime] of [['mp4', 'video/mp4'], ['m4a', 'audio/mp4'], ['webm', 'video/webm'], ['mkv', 'video/x-matroska'], ['mp3', 'audio/mpeg'], ['ts', 'video/mp2t'], ['vtt', 'text/vtt'], ['ogg', 'audio/ogg'], ['wav', 'audio/wav']])
       expect(mimeForExt(ext)).toBe(mime);
     expect(mimeForExt('bin')).toBe('application/octet-stream');
+  });
+});
+
+describe('scheduled update check', () => {
+  it('asks the update server only while enabled in Settings', async () => {
+    vi.resetModules();
+    vi.stubGlobal('__UPDATE_BASE__', 'https://updates.test');
+    let onAlarm: (a: { name: string }) => Promise<void> = async () => {};
+    vi.stubGlobal('chrome', {
+      runtime: { getManifest: () => ({ version: '1.0.0' }) },
+      storage: { local: { get: async () => ({}), set: async () => {} } },
+      alarms: { get: async () => ({}), create: () => {}, onAlarm: { addListener: (f: typeof onAlarm) => (onAlarm = f) } },
+    });
+    const fetchMock = vi.fn(async () => new Response('{}'));
+    vi.stubGlobal('fetch', fetchMock);
+    const { scheduleUpdates } = await import('../src/background/update');
+    let enabled = false;
+    scheduleUpdates(async () => enabled, () => false, () => {});
+    await onAlarm({ name: 'update-check' });
+    expect(fetchMock).not.toHaveBeenCalled();
+    enabled = true;
+    await onAlarm({ name: 'update-check' });
+    expect(fetchMock).toHaveBeenCalledWith('https://updates.test/latest.json', { cache: 'no-store' });
+    vi.unstubAllGlobals();
   });
 });

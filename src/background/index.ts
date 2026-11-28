@@ -548,6 +548,7 @@ async function onEngine(e: EngineEvent): Promise<unknown> {
 onEngineEvent(onEngine);
 
 scheduleUpdates(
+  () => ready.then(() => settings.checkUpdates),
   () => !!settings?.autoUpdate && !jobs.some((j) => j.status === 'running' || j.status === 'queued'),
   () => changed(),
 );
