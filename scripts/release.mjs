@@ -1,6 +1,8 @@
 // Builds a release and (with --deploy) publishes it as a Cloudflare Worker with static assets,
 // which serves the updates (needs CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID or `wrangler login`):
-//   node scripts/release.mjs [--deploy]
+//   node scripts/release.mjs [--deploy | --ci]
+// --ci (GitHub Actions) builds only the setup and zips: latest.json needs the update-signing key, which stays on the
+// publisher's PC.
 // Output in release/: latest.json (read by the extension and the Windows updater), the Chrome zip
 // (applied in place by the updater), the Windows setup, the Firefox zip and a small download page.
 import { execFileSync } from 'node:child_process';
@@ -18,6 +20,7 @@ const v = pkg.version;
 const out = join(root, 'release');
 const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { stdio: 'inherit', cwd: root, ...opts });
 const deploy = process.argv.includes('--deploy');
+const ci = process.argv.includes('--ci');
 
 // A published release installs itself on every PC within hours: never publish one that fails its checks.
 if (deploy) execFileSync('npm run typecheck && npm test', { stdio: 'inherit', cwd: root, shell: true });
@@ -54,6 +57,10 @@ const zip = `reelfetch-chrome-${v}.zip`;
 const setup = `ReelFetch-Setup-${v}.exe`;
 copyFileSync(join(root, 'dist', zip), join(out, zip));
 copyFileSync(join(root, 'dist', `reelfetch-firefox-${v}.zip`), join(out, `reelfetch-firefox-${v}.zip`));
+if (ci) {
+  console.log(`Setup and zips ${v} in release/ (extension id ${extensionId}).`);
+  process.exit(0);
+}
 const sha256 = createHash('sha256').update(readFileSync(join(out, zip))).digest('hex');
 // The updater only installs what carries this signature (see installer/updater.ps1).
 writeFileSync(join(out, 'latest.json'), JSON.stringify({ version: v, zip, sha256, sig: signRelease(v, sha256), setup }, null, 2));

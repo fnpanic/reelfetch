@@ -3,6 +3,15 @@
 All notable changes to ReelFetch. Versions follow [semantic versioning](https://semver.org/); dates are release
 dates. Releases are published to the update server with `npm run release:deploy` (see README → Publishing a release).
 
+## 1.5.6 - 2026-11-28
+
+### Added
+- **Releases on GitHub.** Every `v*` tag is built by GitHub Actions, including the Windows setup, and published on the
+  repository's Releases page with the setup and both zips (preparation for code signing by SignPath Foundation).
+- **Privacy policy** ([PRIVACY.md](PRIVACY.md)): what ReelFetch connects to and what the setup changes. The Windows
+  setup shows it before installing.
+- The setup's file properties carry the product name and version.
+
 ## 1.5.5 - 2026-11-22
 
 ### Fixed

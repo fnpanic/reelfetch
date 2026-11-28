@@ -13,7 +13,8 @@ Built with React, TypeScript, Vite and [mediabunny](https://mediabunny.dev) (a p
 
 ### Windows setup (easiest, with automatic updates)
 
-1. Download **`ReelFetch-Setup-<version>.exe`** from https://reelfetch-updates.thomas-schend.workers.dev and run it
+1. Download **`ReelFetch-Setup-<version>.exe`** from the [Releases](../../releases) page or
+   https://reelfetch-updates.thomas-schend.workers.dev and run it
    (no admin rights needed; Windows SmartScreen may ask once because the setup is not code-signed: *More info* →
    *Run anyway*).
 2. The setup copies the extension to `%LOCALAPPDATA%\ReelFetch\extension`, puts that path on the clipboard and opens
@@ -53,6 +54,10 @@ npm run release          # -> release/: setup .exe, zips, latest.json, download 
 npm run release:deploy   # typecheck + tests first, then the same, then publishes release/ as the Cloudflare
                          # Worker in package.json "reelfetch"
 ```
+
+Then push a `v<version>` tag (`git tag v1.5.6 && git push origin v1.5.6`): GitHub Actions builds the zips and the
+Windows setup from that commit and publishes them on the [Releases](../../releases) page with the version's
+CHANGELOG section as notes.
 
 How updates work: the extension (`src/background/update.ts`) reads `latest.json` from `reelfetch.updateUrl`. The setup
 registers a native messaging host (`installer/updater.ps1`, allowed for this extension's fixed ID only) for Chrome,
@@ -253,6 +258,29 @@ Test fixtures in `test/fixtures` were generated with ffmpeg (see `test/fixtures/
 - Firefox: unsigned add-ons only load temporarily in release builds (see Install). The Firefox build passes
   `web-ext lint` with 0 errors (remaining warnings are feature-detected Chrome-only APIs), but the automated
   in-browser test runs on Chromium only.
+
+## Privacy
+
+ReelFetch collects no personal data and has no telemetry. It connects only to the sites you download from, its update
+server (every 6 hours) and, with the Windows setup's yt-dlp, GitHub and YouTube. Details and the third-party privacy
+policies: [PRIVACY.md](PRIVACY.md) (also shown by the Windows setup before it installs). This program will not
+transfer any other information to other networked systems unless specifically requested by the user or the person
+installing or operating it.
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
+[SignPath Foundation](https://signpath.org).
+
+- The Windows setup is built from this repository by GitHub Actions ([`.github/workflows/release.yml`](.github/workflows/release.yml))
+  on every `v*` tag and attached to the [Releases](../../releases) page. Only these CI builds are signed; each signing
+  request is approved by hand.
+- Committers and reviewers: [fnpanic](https://github.com/fnpanic). Pull requests from anyone else are reviewed by a
+  committer before they are merged.
+- Approvers: [fnpanic](https://github.com/fnpanic).
+- All team members use multi-factor authentication for GitHub and SignPath.
+- Bundled with the setup: only ReelFetch's own files. yt-dlp, Deno and ffmpeg are not part of it; the helper downloads
+  their official releases on first use and checks them against the publishers' SHA-256 checksums.
 
 ## License
 

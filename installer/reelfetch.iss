@@ -15,6 +15,12 @@ AppVerName={#AppName} {#AppVersion}
 AppPublisher=ReelFetch
 AppPublisherURL={#UpdateBase}
 AppUpdatesURL={#UpdateBase}
+; Product name and version in the file's version info (code signing checks them).
+VersionInfoVersion={#AppVersion}
+VersionInfoProductName={#AppName}
+VersionInfoDescription={#AppName} Setup
+; Privacy policy and what the setup changes, shown before installing.
+InfoBeforeFile=..\PRIVACY.md
 DefaultDirName={localappdata}\ReelFetch
 DisableDirPage=yes
 DisableProgramGroupPage=yes
